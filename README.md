@@ -51,6 +51,7 @@ synthetic-inventory-forecast/
 - Construct univariate daily demand series
 - Test for stationarity (ADF test) and apply differencing as needed
 - Select model order via ACF/PACF analysis
+- Train/Test split: 80/20
 - Fit ARIMA model and generate rolling forecasts
 - Evaluate with MAE, RMSE, and residual diagnostics
 - Fit AUTO ARIMA model and generate rolling forecasts
@@ -58,8 +59,27 @@ synthetic-inventory-forecast/
 
 ### 3. LSTM Modelling (`03_LSTM.ipynb`)
 - Generate supervised learning sequences from the time series
-- Build and train an LSTM network
+- Train/Test split: 80/20
+- Sliding Window: 60 lags
+- Build and train a multivariate LSTM network
+    - Layers
+        - LSTM (64)
+        - LSTM (64)
+        - Dense (128)
+        - Dropout (0.2)
+        - Dense (1)
+    - Hyperparameters
+        - Loss (MAE)
+        - Epochs (50)
+        - Batches (32)
+        - Val split (0.1)
 - Evaluate forecast accuracy and compare against ARIMA baseline
+
+--
+
+## Data Source
+
+[Kaggle Data Source](https://www.kaggle.com/datasets/anirudhchauhan/retail-store-inventory-forecasting-dataset)
 
 ---
 
@@ -81,7 +101,7 @@ synthetic-inventory-forecast/
 
 ```bash
 # Clone the repository
-git clone https://github.com/your-username/synthetic-inventory-forecast.git
+git clone https://github.com/Mitch-P-Analyst/synthetic-inventory-forecast.git
 cd synthetic-inventory-forecast
 
 # Create and activate virtual environment
@@ -114,7 +134,9 @@ Both models converged to the mean of their respective targets, consistent with t
 | Naive mean (LSTM baseline) | Individual rows | 88.61 | 108.35 | — |
 | LSTM | Individual rows | 86.17 | 111.37 | −2.44 MAE, +3.02 RMSE |
 
-ARIMA selected order `(0,0,0)`, mathematically equivalent to a naive mean forecast, confirming no statistically significant autocorrelation structure in the series. The LSTM showed marginal MAE improvement over its naive baseline but higher RMSE, indicating it occasionally produced larger errors than simply predicting the mean. Neither model demonstrated meaningful predictive skill beyond the baseline.
+ARIMA selected order `(0,0,0)`, mathematically equivalent to a naive mean forecast, confirming no statistically significant autocorrelation structure in the series. 
+
+The LSTM showed marginal MAE improvement over its naive baseline but higher RMSE, indicating it occasionally produced larger errors than simply predicting the mean. Neither model demonstrated meaningful predictive skill beyond the baseline.
 
 This outcome is consistent with the synthetic data generating process: demand was simulated without a meaningful relationship between features and the target, leaving no exploitable temporal signal for either model to learn.
 
@@ -134,7 +156,7 @@ This outcome is consistent with the synthetic data generating process: demand wa
 
 **Mitchell Palmer**  
 Data Analyst | Squamish, BC  
-[GitHub](https://github.com/your-username) · [LinkedIn](https://linkedin.com/in/your-profile) · [Data Portfolio](https://mitchelljrpalmer.com)
+[GitHub](https://github.com/Mitch-P-Analyst/) · [LinkedIn](https://linkedin.com/in/mitchell-j-r-palmer/) · [Data Portfolio](https://mitchelljrpalmer.com)
 
 ---
 
