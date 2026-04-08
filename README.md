@@ -29,9 +29,19 @@ synthetic-inventory-forecast/
 │   └── 03_LSTM.ipynb               # LSTM model: sequence generation, training, evaluation
 │
 ├── src/
+│   ├── helper_functions.py         # Custom functions: Plotly chart exports and forecast output helpers
 │   └── data_download.py            # Optional: re-download or regenerate synthetic data
 │
+├── outputs/                        # Visualisation outputs of ARIMA forecasting - HTML & PNG
+│   ├── ARIMA_Forecast.html          
+│   ├── ARIMA_Forecast.png              
+│   ├── Auto_ARIMA_Forecast.html          
+│   ├── Auto_ARIMA_Forecast.png             
+│   ├── Average_Demand_Forecast.html          
+│   └── Average_Demand_Forecast.png             
+│
 ├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -60,13 +70,13 @@ synthetic-inventory-forecast/
 ### 3. LSTM Modelling (`03_LSTM.ipynb`)
 - Generate supervised learning sequences from the time series
 - Train/Test split: 80/20
-- Sliding Window: 60 lags
+- Sliding Window: 60-lag lookback to capture approximately two months of daily demand history
 - Build and train a multivariate LSTM network
     - Layers
         - LSTM (64)
         - LSTM (64)
         - Dense (128)
-        - Dropout (0.2)
+        - Dropout (0.2) to reduce overfitting during training
         - Dense (1)
     - Hyperparameters
         - Loss (MAE)
@@ -75,11 +85,11 @@ synthetic-inventory-forecast/
         - Val split (0.1)
 - Evaluate forecast accuracy and compare against ARIMA baseline
 
---
+---
 
 ## Data Source
 
-[Kaggle Data Source](https://www.kaggle.com/datasets/anirudhchauhan/retail-store-inventory-forecasting-dataset)
+[Retail Store Inventory Forecasting Dataset — Kaggle (Anirudh Chauhan)](https://www.kaggle.com/datasets/anirudhchauhan/retail-store-inventory-forecasting-dataset)
 
 ---
 
@@ -91,7 +101,7 @@ synthetic-inventory-forecast/
 | pandas | Data manipulation |
 | statsmodels | ARIMA modelling |
 | TensorFlow / Keras | LSTM modelling |
-| Plotly Express | Interactive visualizations |
+| Plotly Express | Interactive visualisations |
 | scikit-learn | Preprocessing and evaluation metrics |
 | Jupyter / VS Code | Development environment |
 
@@ -103,11 +113,6 @@ synthetic-inventory-forecast/
 # Clone the repository
 git clone https://github.com/Mitch-P-Analyst/synthetic-inventory-forecast.git
 cd synthetic-inventory-forecast
-
-# Create and activate virtual environment
-python -m venv env
-source env/bin/activate        # macOS/Linux
-env\Scripts\activate           # Windows
 
 # Install dependencies
 pip install -r requirements.txt
@@ -148,7 +153,7 @@ This outcome is consistent with the synthetic data generating process: demand wa
 - **Naive baselines are essential.** Computing naive mean metrics alongside model metrics made it immediately clear that neither model was adding value — a check that should always precede model interpretation.
 - **Target granularity affects metrics significantly.** Averaging a noisy series before modelling dramatically reduces variance and produces artificially low error scores. Ensuring both models operate on the same target distribution is a prerequisite for any meaningful comparison.
 - **ARIMA and LSTM tradeoffs are context-dependent.** ARIMA is interpretable and efficient for stationary series with clear autocorrelation structure; LSTM offers flexibility for complex, nonlinear patterns but requires sufficient data and signal to justify the added complexity.
-- **Synthetic data has limits.** This project would be extended meaningfully by replacing the synthetic target with real inventory or sales data where demand is genuinely influenced by time, seasonality, or promotional activity.
+- **Synthetic data has limits.** This project would be extended meaningfully by replacing the synthetic target with real inventory or sales data where demand is genuinely influenced by time, seasonality, or promotional activity. A natural extension would be applying per-SKU models to real inventory data with engineered seasonal and promotional features.
 
 ---
 
